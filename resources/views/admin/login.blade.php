@@ -47,7 +47,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="/login" class="space-y-5">
+            <form id="loginForm" method="POST" action="/login" class="space-y-5">
                 @csrf
 
                 <!-- Email Field -->
@@ -101,10 +101,14 @@
                     </label>
                 </div>
 
-                <!-- Submit Button -->
-                <button type="submit" class="w-full mt-2 py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium text-sm rounded-xl shadow-lg shadow-indigo-600/25 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2">
-                    <span>Sign In</span>
-                    <i class="bi bi-arrow-right text-xs"></i>
+                <!-- Submit Button with Loading State -->
+                <button type="submit" id="submitBtn" class="w-full mt-2 py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium text-sm rounded-xl shadow-lg shadow-indigo-600/25 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
+                    <span id="btnText">Sign In</span>
+                    <i id="btnIcon" class="bi bi-arrow-right text-xs"></i>
+                    <svg id="btnSpinner" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
                 </button>
             </form>
         </div>
@@ -125,6 +129,20 @@
             const isPassword = passwordInput.type === 'password';
             passwordInput.type = isPassword ? 'text' : 'password';
             toggleIcon.className = isPassword ? 'bi bi-eye-slash text-base' : 'bi bi-eye text-base';
+        });
+
+        // Loading spinner & button state on submit
+        const loginForm = document.getElementById('loginForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        loginForm.addEventListener('submit', (e) => {
+            submitBtn.disabled = true;
+            btnText.textContent = 'Signing in...';
+            btnIcon.classList.add('hidden');
+            btnSpinner.classList.remove('hidden');
         });
     </script>
 </body>
