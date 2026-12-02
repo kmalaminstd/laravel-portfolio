@@ -1,257 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full bg-zinc-950">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login</title>
-    
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Admin Sign In — K.M AL-AMIN</title>
+
     <!-- Inter Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Bootstrap Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (via Vite) -->
+    @vite(['resources/css/app.css'])
+
+    <!-- Fallback CDN if Vite isn't running in dev mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
+
     <style>
-        :root {
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
-            --bg-hover: #334155;
-            --accent-cyan: #38bdf8;
-            --accent-indigo: #6366f1;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --transition-smooth: all 0.3s ease;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 50%);
-        }
-
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 1rem;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
-            transition: var(--transition-smooth);
-        }
-
-        .glass-card:hover {
-            border: 1px solid rgba(56, 189, 248, 0.3);
-        }
-
-        .form-control {
-            background-color: var(--bg-dark);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-main);
-            transition: var(--transition-smooth);
-        }
-
-        .form-control:focus {
-            background-color: var(--bg-dark);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.25);
-            color: var(--text-main);
-        }
-
-        .form-control::placeholder {
-            color: var(--text-muted);
-        }
-
-        .input-group-text {
-            background-color: var(--bg-dark);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-muted);
-        }
-
-        .btn-gradient {
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-            border: none;
-            color: white;
-            font-weight: 600;
-            transition: var(--transition-smooth);
-        }
-
-        .btn-gradient:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px -10px var(--accent-indigo);
-            color: white;
-        }
-
-        .btn-gradient:active {
-            transform: translateY(0);
-        }
-
-        .text-muted {
-            color: var(--text-muted) !important;
-        }
-
-        .form-check-input {
-            background-color: var(--bg-dark);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .form-check-input:checked {
-            background-color: var(--accent-cyan);
-            border-color: var(--accent-cyan);
-        }
-
-        .form-check-input:focus {
-            box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.25);
-        }
-
-        a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            transition: var(--transition-smooth);
-        }
-
-        a:hover {
-            color: var(--accent-indigo);
-        }
-
-        .logo-icon {
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .invalid-feedback {
-            color: #f87171;
-        }
-
-        .was-validated .form-control:invalid {
-            border-color: #f87171;
-        }
-
-        .was-validated .form-control:valid {
-            border-color: #4ade80;
-        }
+        body { font-family: 'Inter', sans-serif; }
     </style>
 </head>
-<body>
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-11 col-sm-8 col-md-6 col-lg-5 col-xl-4">
-                <div class="glass-card p-4 p-sm-5">
-                    <!-- Logo/Header -->
-                    <div class="text-center mb-4">
-                        <i class="bi bi-shield-lock-fill logo-icon" style="font-size: 3rem;"></i>
-                        <h2 class="fw-bold mt-3 mb-1">Admin Portal</h2>
-                        <p class="text-muted">Sign in to your dashboard</p>
+<body class="h-full flex items-center justify-center relative overflow-hidden text-zinc-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Subtle Ambient Background Glow -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-600/10 blur-[120px] rounded-full pointer-events-none"></div>
+    <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-blue-600/5 blur-[100px] rounded-full pointer-events-none"></div>
+
+    <div class="w-full max-w-md mx-4 relative z-10">
+        <!-- Logo / Brand Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-xl shadow-black/40 mb-4 text-indigo-400">
+                <i class="bi bi-shield-lock-fill text-2xl"></i>
+            </div>
+            <h1 class="text-2xl font-semibold tracking-tight text-white">Welcome back</h1>
+            <p class="text-sm text-zinc-400 mt-1">Enter your credentials to access the admin portal</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="bg-zinc-900/80 backdrop-blur-xl border border-zinc-800/80 rounded-2xl p-8 shadow-2xl shadow-black/60">
+
+            @if ($errors->any())
+                <div class="mb-6 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-3">
+                    <i class="bi bi-exclamation-circle-fill text-base shrink-0"></i>
+                    <div>{{ $errors->first() }}</div>
+                </div>
+            @endif
+
+            <form method="POST" action="/login" class="space-y-5">
+                @csrf
+
+                <!-- Email Field -->
+                <div>
+                    <label for="email" class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">Email Address</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
+                            <i class="bi bi-envelope"></i>
+                        </span>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            required
+                            autofocus
+                            placeholder="admin@example.com"
+                            class="w-full pl-10 pr-4 py-2.5 bg-zinc-950/60 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-200"
+                        >
                     </div>
-
-                    <!-- Login Form -->
-                    <form id="adminLoginForm" method="POST" action="/login">
-                        @csrf
-                        <!-- Email Field -->
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email Address</label>
-                            <div class="input-group">
-                                <span class="input-group-text">
-                                    <i class="bi bi-envelope"></i>
-                                </span>
-                                <input 
-                                    type="email" 
-                                    class="form-control" 
-                                    id="email" 
-                                    placeholder="admin@example.com" 
-                                    name="email"
-                                    required
-                                >
-                                <div class="invalid-feedback">
-                                    Please enter a valid email address.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Password Field -->
-                        <div class="mb-3">
-                            <label for="password" class="form-label">Password</label>
-                            <div class="input-group">
-                                <span class="input-group-text">
-                                    <i class="bi bi-lock"></i>
-                                </span>
-                                <input 
-                                    type="password" 
-                                    name="password"
-                                    class="form-control" 
-                                    id="password" 
-                                    placeholder="Enter your password" 
-                                    required
-                                    minlength="6"
-                                >
-                                <button class="input-group-text" type="button" id="togglePassword">
-                                    <i class="bi bi-eye" id="toggleIcon"></i>
-                                </button>
-                                <div class="invalid-feedback">
-                                    Password must be at least 6 characters.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Remember Me + Forgot Password -->
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="rememberMe" name="remember">
-                                <label class="form-check-label text-muted" for="rememberMe">
-                                    Remember me
-                                </label>
-                            </div>
-                            
-                        </div>
-
-                        <!-- Submit Button -->
-                        <button type="submit" class="btn btn-gradient w-100 py-2 mb-3">
-                            <span id="btnText">Sign In</span>
-                            <span id="btnSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status"></span>
-                        </button>
-
-                        <!-- Alert for demo -->
-                        <div id="loginAlert" class="alert d-none" role="alert"></div>
-                    </form>
                 </div>
 
-                <!-- Footer -->
-                <p class="text-center text-muted mt-4 small">
-                    © {{ now()->year }} K.M AL-AMIN Portfolio. All rights reserved.
-                </p>
-            </div>
+                <!-- Password Field -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="password" class="block text-xs font-medium uppercase tracking-wider text-zinc-400">Password</label>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
+                            <i class="bi bi-lock"></i>
+                        </span>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            placeholder="••••••••••••"
+                            class="w-full pl-10 pr-11 py-2.5 bg-zinc-950/60 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-200"
+                        >
+                        <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-500 hover:text-zinc-300 transition-colors">
+                            <i class="bi bi-eye text-base" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me -->
+                <div class="flex items-center justify-between text-sm pt-1">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" name="remember" class="w-4 h-4 rounded bg-zinc-950 border-zinc-800 text-indigo-600 focus:ring-indigo-500/20 focus:ring-offset-0 cursor-pointer">
+                        <span class="text-zinc-400 text-xs font-medium">Remember this device</span>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full mt-2 py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium text-sm rounded-xl shadow-lg shadow-indigo-600/25 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2">
+                    <span>Sign In</span>
+                    <i class="bi bi-arrow-right text-xs"></i>
+                </button>
+            </form>
         </div>
+
+        <!-- Footer -->
+        <p class="text-center text-zinc-600 text-xs mt-8">
+            &copy; {{ now()->year }} K.M AL-AMIN. All rights reserved.
+        </p>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    
     <script>
         // Toggle password visibility
-        document.getElementById('togglePassword').addEventListener('click', function() {
-            const passwordInput = document.getElementById('password');
-            const toggleIcon = document.getElementById('toggleIcon');
-            
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                toggleIcon.classList.remove('bi-eye');
-                toggleIcon.classList.add('bi-eye-slash');
-            } else {
-                passwordInput.type = 'password';
-                toggleIcon.classList.remove('bi-eye-slash');
-                toggleIcon.classList.add('bi-eye');
-            }
-        });
+        const toggleBtn = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('toggleIcon');
 
-        
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            toggleIcon.className = isPassword ? 'bi bi-eye-slash text-base' : 'bi bi-eye text-base';
+        });
     </script>
 </body>
 </html>
