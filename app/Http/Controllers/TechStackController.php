@@ -8,50 +8,53 @@ use Illuminate\Support\Str;
 
 class TechStackController extends Controller
 {
-    
-    public function create(Request $request){
-
+    public function create(Request $request)
+    {
         $request->validate([
-            "name" => 'required',
-            "icon" => "required"
+            'name' => 'required|string|max:255',
+            'icon' => 'required|string|max:500',
         ]);
-
-        $slug = Str::slug($request->name);
 
         TechStack::create([
-            "name" => $request->name,
-            "icon" => $request->icon,
-            "slug" => $slug
+            'name' => $request->name,
+            'icon' => $request->icon,
+            'slug' => Str::slug($request->name),
         ]);
 
-        return back();
+        return back()->with('success', 'Tech stack created.');
     }
 
-    public function edit(TechStack $techstack){
-        return view('admin.tech-stack-edit', compact('techstack'));
+    public function edit(TechStack $techstack)
+    {
+        $pageTitle = 'Edit Tech Stack';
+        $breadcrumbs = [
+            ['label' => 'Tech Stack', 'url' => url('/admin/tech-stack')],
+            ['label' => $techstack->name],
+        ];
+
+        return view('admin.tech-stack-edit', compact('techstack', 'pageTitle', 'breadcrumbs'));
     }
 
-    public function update(TechStack $techstack, Request $request){
-
+    public function update(TechStack $techstack, Request $request)
+    {
         $request->validate([
-            "name" => 'required',
-            "icon" => "required"
+            'name' => 'required|string|max:255',
+            'icon' => 'required|string|max:500',
         ]);
-
-        $slug = Str::slug($request->name);
 
         $techstack->update([
-            "name" => $request->name,
-            "icon" => $request->icon,
-            "slug" => $slug
+            'name' => $request->name,
+            'icon' => $request->icon,
+            'slug' => Str::slug($request->name),
         ]);
 
-        return redirect("/admin/tech-stack");
+        return redirect('/admin/tech-stack')->with('success', 'Tech stack updated.');
     }
 
-    public function delete(TechStack $techstack){
+    public function delete(TechStack $techstack)
+    {
         $techstack->delete();
-        return back();
-    }
 
+        return back()->with('success', 'Tech stack deleted.');
+    }
 }

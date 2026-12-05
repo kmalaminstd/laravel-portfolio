@@ -11,11 +11,24 @@ use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\MyInfoController;
 use App\Http\Controllers\ProcessController;
+use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\MediaLibraryController;
+use App\Http\Controllers\SeoSettingsController;
+use App\Http\Controllers\SecurityController;
+use App\Http\Controllers\SocialLinkController;
+use App\Http\Controllers\CertificationController;
+use App\Http\Controllers\TestimonialController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\EducationController;
+use App\Http\Controllers\ExperienceController;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\SubscriberController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(HomeController::class)->group(function(){
     Route::get('/', 'home');
-    // Route::get('/services', 'services');
+    Route::get('/services', 'services');
     Route::get('/projects', 'projects');
     Route::get('/contact', 'contact');
 });
@@ -32,6 +45,15 @@ Route::controller(SessionController::class)->group(function(){
 
 Route::controller(ProjectController::class)->group(function(){
     Route::get('/project/{project}', 'details');
+});
+
+Route::controller(ArticleController::class)->group(function(){
+    Route::get('/article', 'publicIndex');
+    Route::get('/article/{article:slug}', 'publicShow');
+});
+
+Route::controller(SubscriberController::class)->group(function(){
+    Route::post('/subscribe', 'store');
 });
 
 Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function(){
@@ -88,8 +110,100 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function()
         Route::post('/general', 'create');
     });
 
+    Route::controller(SeoSettingsController::class)->group(function(){
+        Route::post('/seo', 'store');
+    });
+
+    Route::controller(ExperienceController::class)->group(function () {
+        Route::get('/experience', 'index');
+        Route::post('/experience', 'store');
+        Route::get('/experience/{experience}/edit', 'edit');
+        Route::put('/experience/{experience}', 'update');
+        Route::delete('/experience/{experience}', 'destroy');
+    });
+
+    Route::controller(EducationController::class)->group(function () {
+        Route::get('/education', 'index');
+        Route::post('/education', 'store');
+        Route::get('/education/{education}/edit', 'edit');
+        Route::put('/education/{education}', 'update');
+        Route::delete('/education/{education}', 'destroy');
+    });
+
+    Route::controller(CertificationController::class)->group(function () {
+        Route::get('/certification', 'index');
+        Route::post('/certification', 'store');
+        Route::get('/certification/{certification}/edit', 'edit');
+        Route::put('/certification/{certification}', 'update');
+        Route::delete('/certification/{certification}', 'destroy');
+    });
+
+    Route::controller(ServiceController::class)->group(function () {
+        Route::get('/service', 'index');
+        Route::post('/service', 'store');
+        Route::get('/service/{service}/edit', 'edit');
+        Route::put('/service/{service}', 'update');
+        Route::delete('/service/{service}', 'destroy');
+    });
+
+    Route::controller(TestimonialController::class)->group(function () {
+        Route::get('/testimonial', 'index');
+        Route::post('/testimonial', 'store');
+        Route::get('/testimonial/{testimonial}/edit', 'edit');
+        Route::put('/testimonial/{testimonial}', 'update');
+        Route::delete('/testimonial/{testimonial}', 'destroy');
+    });
+
+    Route::controller(ArticleController::class)->group(function () {
+        Route::get('/article', 'index');
+        Route::get('/article/create', 'create');
+        Route::post('/article', 'store');
+        Route::get('/article/{article}/edit', 'edit');
+        Route::put('/article/{article}', 'update');
+        Route::delete('/article/{article}', 'destroy');
+    });
+
     Route::controller(ContactController::class)->group(function(){
         Route::delete('/contact/{contact}/delete', 'destroy');
+        Route::patch('/contact/{contact}/read', 'markRead');
+        Route::patch('/contact/{contact}/unread', 'markUnread');
+        Route::post('/contact/mark-all-read', 'markAllRead');
+    });
+
+    Route::controller(MediaController::class)->group(function(){
+        Route::post('/media/upload', 'store');
+        Route::delete('/media/{projectMedia}/delete', 'destroy');
+        Route::patch('/media/reorder', 'reorder');
+    });
+
+    Route::controller(SubscriberController::class)->group(function(){
+        Route::get('/subscriber', 'index');
+        Route::delete('/subscriber/{subscriber}', 'destroy');
+    });
+
+    Route::controller(MediaLibraryController::class)->group(function(){
+        Route::get('/media-library', 'index');
+        Route::post('/media-library', 'store');
+        Route::delete('/media-library/{media}', 'destroy');
+    });
+
+    Route::controller(AnalyticsController::class)->group(function(){
+        Route::get('/analytics', 'index');
+    });
+
+    Route::controller(SocialLinkController::class)->group(function(){
+        Route::get('/social-links', 'index');
+        Route::post('/social-links', 'store');
+        Route::get('/social-links/{socialLink}/edit', 'edit');
+        Route::put('/social-links/{socialLink}', 'update');
+        Route::delete('/social-links/{socialLink}', 'destroy');
+    });
+
+    Route::controller(SecurityController::class)->group(function(){
+        Route::get('/security', 'index');
+        Route::post('/security/password', 'updatePassword');
+        Route::post('/security/sessions/revoke', 'revokeSessions');
+        Route::post('/security/session/{session}/revoke', 'revokeSession');
     });
 
 });

@@ -2,70 +2,88 @@
 
 @section('content')
 
-        <div class="row g-4">
-            <!-- Add Skill Form -->
-            <div class="col-lg-4">
-                <div class="glass-card p-4">
-                    <h5 class="text-white mb-4">Add New Skill</h5>
-                    <form method="POST" action="/admin/category">
+<div class="page-header mb-4">
+    <div>
+        <h1>Categories</h1>
+        <p>Organize projects by category</p>
+    </div>
+</div>
 
-                        @csrf
-                            
-                        @if($errors->any())
-                            <ul>
-                                @foreach ($errors as $err)
-                                    <li>$err</li>
-                                @endforeach
-                            </ul>
-                        @endif
-                        <div class="mb-3">
-                            <label class="form-label">Category Name</label>
-                            <input name="name" type="text" class="form-control form-control-custom" placeholder="e.g., React.js">
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100" style="background-color: var(--accent-indigo); border: none;">Save</button>
-                    </form>
-                </div>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2 class="admin-card-title">Add Category</h2>
             </div>
-
-            <!-- Existing Skills Grid -->
-            <div class="col-lg-8">
-                <div class="glass-card p-4 h-100">
-                    <h5 class="text-white mb-4">Existing Category</h5>
-                    
-                    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
-
-                        @forelse ($categories as $cat)                            
-                            <div class="col">
-                                <div class="tech-card">
-                                    <div class="actions">
-                                        <a href="/admin/category/{{ $cat->id }}/edit" class="btn btn-sm text-info p-0 mx-1"><i class="ph ph-pencil-simple"></i></a>
-                                        <form method="POST" action="/admin/category/{{ $cat->id }}/delete">
-                                            @csrf
-                                            @method("DELETE")
-                                            <button class="btn btn-sm text-danger p-0 mx-1"><i class="ph ph-trash"></i></button>
-                                        </form>
-                                    </div>
-                                    <i class="ph-fill ph-file-php text-gradient fs-1 mb-2 mt-2"></i>
-                                    <h6 class="text-white mb-1">{{ $cat->name }}</h6>
-                                    <div class="progress mt-2" style="height: 5px; background-color: rgba(255,255,255,0.1);">
-                                        <div class="progress-bar bg-info" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            @empty
-
-                            <h4>There are no categories</h4>
-
-                        @endforelse
-
-
-                        
+            <div class="admin-card-body">
+                <form method="POST" action="{{ url('/admin/category') }}">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label-admin">Name</label>
+                        <input name="name" type="text" class="form-control form-control-admin" placeholder="e.g. Web Application" value="{{ old('name') }}" required>
                     </div>
-                    
-                </div>
+                    <button type="submit" class="btn btn-primary-admin w-100">
+                        <i class="ph ph-plus"></i> Save
+                    </button>
+                </form>
             </div>
         </div>
+    </div>
 
+    <div class="col-lg-8">
+        <div class="admin-card h-100">
+            <div class="admin-card-header">
+                <div>
+                    <h2 class="admin-card-title">All Categories</h2>
+                    <p class="admin-card-subtitle">{{ $categories->count() }} total</p>
+                </div>
+            </div>
+            <div class="admin-card-body p-0">
+                @if($categories->isEmpty())
+                    <x-admin.empty-state
+                        icon="ph-tag"
+                        title="No categories yet"
+                        description="Add a category to group your portfolio projects."
+                    />
+                @else
+                    <div class="table-responsive">
+                        <table class="table table-admin align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Slug</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($categories as $cat)
+                                    <tr>
+                                        <td class="fw-semibold">{{ $cat->name }}</td>
+                                        <td class="text-secondary small">{{ $cat->slug }}</td>
+                                        <td class="text-end">
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <a href="{{ url('/admin/category/' . $cat->id . '/edit') }}" class="btn btn-icon" title="Edit">
+                                                    <i class="ph ph-pencil-simple"></i>
+                                                </a>
+                                                <form method="POST" action="{{ url('/admin/category/' . $cat->id . '/delete') }}" class="d-inline"
+                                                      onsubmit="return confirm('Delete this category?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-icon danger" title="Delete">
+                                                        <i class="ph ph-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+</div>
 
 @endsection

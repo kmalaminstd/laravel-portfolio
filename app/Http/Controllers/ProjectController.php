@@ -133,13 +133,24 @@ class ProjectController extends Controller
 
     public function edit(Project $project){
 
-        $project->load(['category']);
+        $project->load(['category', 'techStacks', 'projectMedia.media', 'feature', 'process', 'challenge']);
 
         $categories = Category::latest()->get();
         $techStacks = TechStack::latest()->get();
 
-        
-        return view('admin.project-edit', compact(['project', 'categories', 'techStacks']));
+        $pageTitle = 'Edit Project';
+        $breadcrumbs = [
+            ['label' => 'Projects', 'url' => url('/admin/project')],
+            ['label' => $project->title],
+        ];
+
+        return view('admin.project-edit', compact(
+            'project',
+            'categories',
+            'techStacks',
+            'pageTitle',
+            'breadcrumbs'
+        ));
 
     }
 

@@ -1,122 +1,316 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-zinc-950">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Sign In — K.M AL-AMIN</title>
+    <title>Admin Sign In — K.M. AL-AMIN</title>
 
-    <!-- Inter Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Tailwind CSS (via Vite) -->
-    @vite(['resources/css/app.css'])
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-    <!-- Fallback CDN if Vite isn't running in dev mode -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="{{ asset('/assets/admin/style.css') }}">
 
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        .login-body {
+            min-height: 100vh;
+            background: var(--body-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 24px rgba(20, 36, 58, 0.08);
+            padding: 2.5rem 2rem;
+        }
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-brand .brand-mark {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: var(--primary-navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-on-dark);
+            margin-bottom: 1rem;
+        }
+
+        .login-brand h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .login-brand p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin: 0.5rem 0 0;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+
+        .form-group label {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.625rem 1rem 0.625rem 2.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            background: var(--surface);
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .input-wrapper .toggle-password {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-wrapper .toggle-password:hover {
+            color: var(--text-secondary);
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: -0.25rem;
+        }
+
+        .form-check-input {
+            width: 1.125rem;
+            height: 1.125rem;
+            border: 1px solid var(--border-color);
+            background-color: var(--surface);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-accent);
+            border-color: var(--primary-accent);
+        }
+
+        .form-check-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            border-color: var(--primary-accent);
+        }
+
+        .form-check-label {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .btn-login {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-accent);
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            transition: background 0.15s, box-shadow 0.15s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-login:hover:not(:disabled) {
+            background: #2563EB;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-login .spinner {
+            display: none;
+        }
+
+        .btn-login.loading .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn-login.loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .alert-admin {
+            padding: 0.75rem 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .alert-admin.danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border-left: 3px solid var(--danger);
+        }
     </style>
 </head>
-<body class="h-full flex items-center justify-center relative overflow-hidden text-zinc-100 antialiased selection:bg-indigo-500 selection:text-white">
-
-    <!-- Subtle Ambient Background Glow -->
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-600/10 blur-[120px] rounded-full pointer-events-none"></div>
-    <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-blue-600/5 blur-[100px] rounded-full pointer-events-none"></div>
-
-    <div class="w-full max-w-md mx-4 relative z-10">
-        <!-- Logo / Brand Header -->
-        <div class="text-center mb-8">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-xl shadow-black/40 mb-4 text-indigo-400">
-                <i class="bi bi-shield-lock-fill text-2xl"></i>
+<body class="login-body">
+    <div class="login-card">
+        <div class="login-brand">
+            <div class="brand-mark">
+                <i class="ph ph-shield-check"></i>
             </div>
-            <h1 class="text-2xl font-semibold tracking-tight text-white">Welcome back</h1>
-            <p class="text-sm text-zinc-400 mt-1">Enter your credentials to access the admin portal</p>
+            <h1>Welcome back</h1>
+            <p>Enter your credentials to access the admin portal</p>
         </div>
 
-        <!-- Login Card -->
-        <div class="bg-zinc-900/80 backdrop-blur-xl border border-zinc-800/80 rounded-2xl p-8 shadow-2xl shadow-black/60">
+        @if ($errors->any())
+            <div class="alert-admin danger" role="alert">
+                <i class="ph ph-warning-circle"></i>
+                <div>{{ $errors->first() }}</div>
+            </div>
+        @endif
 
-            @if ($errors->any())
-                <div class="mb-6 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-3">
-                    <i class="bi bi-exclamation-circle-fill text-base shrink-0"></i>
-                    <div>{{ $errors->first() }}</div>
+        <form id="loginForm" method="POST" action="{{ route('login') }}" class="login-form">
+            @csrf
+
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="ph ph-envelope-simple"></i>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        required
+                        autofocus
+                        placeholder="admin@example.com"
+                    >
                 </div>
-            @endif
+            </div>
 
-            <form id="loginForm" method="POST" action="/login" class="space-y-5">
-                @csrf
-
-                <!-- Email Field -->
-                <div>
-                    <label for="email" class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">Email Address</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
-                            <i class="bi bi-envelope"></i>
-                        </span>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value="{{ old('email') }}"
-                            required
-                            autofocus
-                            placeholder="admin@example.com"
-                            class="w-full pl-10 pr-4 py-2.5 bg-zinc-950/60 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-200"
-                        >
-                    </div>
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="ph ph-lock-simple"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        placeholder="••••••••"
+                    >
+                    <button type="button" class="toggle-password" id="togglePassword" aria-label="Toggle password visibility">
+                        <i class="ph ph-eye" id="toggleIcon"></i>
+                    </button>
                 </div>
+            </div>
 
-                <!-- Password Field -->
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <label for="password" class="block text-xs font-medium uppercase tracking-wider text-zinc-400">Password</label>
-                    </div>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
-                            <i class="bi bi-lock"></i>
-                        </span>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            required
-                            placeholder="••••••••••••"
-                            class="w-full pl-10 pr-11 py-2.5 bg-zinc-950/60 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-600 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-200"
-                        >
-                        <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-500 hover:text-zinc-300 transition-colors">
-                            <i class="bi bi-eye text-base" id="toggleIcon"></i>
-                        </button>
-                    </div>
-                </div>
+            <!-- Remember Me -->
+            <div class="remember-row">
+                <label class="form-check">
+                    <input type="checkbox" name="remember" class="form-check-input" id="remember">
+                    <span class="form-check-label">Remember this device</span>
+                </label>
+            </div>
 
-                <!-- Remember Me -->
-                <div class="flex items-center justify-between text-sm pt-1">
-                    <label class="flex items-center gap-2 cursor-pointer select-none">
-                        <input type="checkbox" name="remember" class="w-4 h-4 rounded bg-zinc-950 border-zinc-800 text-indigo-600 focus:ring-indigo-500/20 focus:ring-offset-0 cursor-pointer">
-                        <span class="text-zinc-400 text-xs font-medium">Remember this device</span>
-                    </label>
-                </div>
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn" class="btn-login">
+                <span class="btn-text">Sign In</span>
+                <span class="spinner"></span>
+            </button>
+        </form>
 
-                <!-- Submit Button with Loading State -->
-                <button type="submit" id="submitBtn" class="w-full mt-2 py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium text-sm rounded-xl shadow-lg shadow-indigo-600/25 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed">
-                    <span id="btnText">Sign In</span>
-                    <i id="btnIcon" class="bi bi-arrow-right text-xs"></i>
-                    <svg id="btnSpinner" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                </button>
-            </form>
+        <div class="login-footer">
+            &copy; {{ now()->year }} K.M. AL-AMIN. All rights reserved.
         </div>
-
-        <!-- Footer -->
-        <p class="text-center text-zinc-600 text-xs mt-8">
-            &copy; {{ now()->year }} K.M AL-AMIN. All rights reserved.
-        </p>
     </div>
 
     <script>
@@ -128,21 +322,16 @@
         toggleBtn.addEventListener('click', () => {
             const isPassword = passwordInput.type === 'password';
             passwordInput.type = isPassword ? 'text' : 'password';
-            toggleIcon.className = isPassword ? 'bi bi-eye-slash text-base' : 'bi bi-eye text-base';
+            toggleIcon.className = isPassword ? 'ph ph-eye-slash' : 'ph ph-eye';
         });
 
-        // Loading spinner & button state on submit
+        // Loading spinner on submit
         const loginForm = document.getElementById('loginForm');
         const submitBtn = document.getElementById('submitBtn');
-        const btnText = document.getElementById('btnText');
-        const btnIcon = document.getElementById('btnIcon');
-        const btnSpinner = document.getElementById('btnSpinner');
 
-        loginForm.addEventListener('submit', (e) => {
+        loginForm.addEventListener('submit', () => {
             submitBtn.disabled = true;
-            btnText.textContent = 'Signing in...';
-            btnIcon.classList.add('hidden');
-            btnSpinner.classList.remove('hidden');
+            submitBtn.classList.add('loading');
         });
     </script>
 </body>

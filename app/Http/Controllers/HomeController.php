@@ -3,37 +3,65 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Certification;
+use App\Models\Education;
+use App\Models\Experience;
 use App\Models\MyInfo;
 use App\Models\Project;
+use App\Models\Service;
+use App\Models\Testimonial;
 use App\Models\TechStack;
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    
-    public function home(){
-        $projects = Project::latest()->where('status', true)->take(2)->get();
+    public function home()
+    {
+        $projects = Project::latest()
+            ->where('status', true)
+            ->with(['projectMedia.media', 'techStacks'])
+            ->take(2)
+            ->get();
+
         $techs = TechStack::all();
-        $myinfo = MyInfo::first();
-        // dd($techs);
-        return view('home.index', compact(['projects', 'techs', 'myinfo']));
+        $myinfo = MyInfo::with('media')->first();
+        $experiences = Experience::published()->ordered()->get();
+        $educations = Education::published()->ordered()->get();
+        $certifications = Certification::published()->ordered()->get();
+        $services = Service::published()->ordered()->get();
+        $testimonials = Testimonial::published()->ordered()->take(6)->get();
+
+        return view('home.index', compact(
+            'projects',
+            'techs',
+            'myinfo',
+            'experiences',
+            'educations',
+            'certifications',
+            'services',
+            'testimonials'
+        ));
     }
 
-    public function contact(){
+    public function contact()
+    {
         return view('home.contact');
     }
 
-
-
-    public function projects(){
-        $projects = Project::latest()->where("status", true)->paginate(30);
+    public function projects()
+    {
+        $projects = Project::latest()
+            ->where('status', true)
+            ->with(['projectMedia.media', 'techStacks', 'category'])
+            ->paginate(30);
         $categories = Category::get();
-        
-        return view('home.projects', compact(['projects', 'categories']));
+
+        return view('home.projects', compact('projects', 'categories'));
     }
 
-    public function services(){
-        return view('home.services');
-    }
+    public function services()
+    {
+        $services = Service::published()->ordered()->get();
 
+        return view('home.services', compact('services'));
+    }
 }

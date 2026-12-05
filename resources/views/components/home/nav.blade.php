@@ -8,6 +8,7 @@
             <a href="/" @class(['active' => request()->is('/')])>Home</a>
             <a href="{{ url('/#about') }}">About</a>
             <a href="/projects" @class(['active' => request()->is('projects') || request()->is('project/*')])>Work</a>
+            <a href="/article" @class(['active' => request()->is('article') || request()->is('article/*')])>Blog</a>
             <a href="/contact" @class(['active' => request()->is('contact')])>Contact</a>
         </div>
 
@@ -26,6 +27,7 @@
         <a href="/">Home</a>
         <a href="{{ url('/#about') }}">About</a>
         <a href="/projects">Work</a>
+        <a href="/article">Blog</a>
         <a href="/contact">Contact</a>
         @if($myinfo?->resume)
         <a href="{{ asset('/storage/'. $myinfo?->resume) }}" download class="nav-cta">Resume</a>

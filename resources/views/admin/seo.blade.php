@@ -2,50 +2,61 @@
 
 @section('content')
 
+<div class="page-header mb-4">
+    <div>
+        <h1>SEO Settings</h1>
+        <p>Meta tags and social sharing defaults</p>
+    </div>
+</div>
+
 <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="glass-card p-5">
-                    <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-secondary border-opacity-25">
-                        <i class="ph-fill ph-google-logo fs-2 text-gradient me-3"></i>
-                        <div>
-                            <h5 class="text-white mb-0">Search Engine Optimization</h5>
-                            <p class="text-muted small mb-0">Manage how your portfolio appears on search engines and social media.</p>
-                        </div>
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2 class="admin-card-title">Search & Social Meta</h2>
+            </div>
+            <div class="admin-card-body">
+                <form method="POST" action="{{ url('/admin/seo') }}" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label-admin">Meta Title</label>
+                        <input type="text" name="meta_title" class="form-control form-control-admin"
+                               value="{{ old('meta_title', $seo->meta_title ?? '') }}"
+                               placeholder="K.M. AL-AMIN | PHP &amp; Laravel Developer">
+                        <small class="text-secondary">Aim for about 50–60 characters.</small>
                     </div>
-
-                    <form>
-                        <div class="mb-4">
-                            <label class="form-label">Meta Title</label>
-                            <input type="text" class="form-control form-control-custom" value="K.M. AL-AMIN | PHP & Laravel Developer">
-                            <small class="text-muted">Recommended length: 50-60 characters.</small>
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="form-label">Meta Description</label>
-                            <textarea class="form-control form-control-custom" rows="3">Portfolio of K.M. AL-AMIN, a professional Web Developer focused on PHP and Laravel development.</textarea>
-                            <small class="text-muted">Recommended length: 150-160 characters.</small>
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="form-label">Meta Keywords (Comma separated)</label>
-                            <input type="text" class="form-control form-control-custom" value="Laravel, PHP, Web Developer, Backend Developer, Vue.js">
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="form-label">Open Graph (OG) Image</label>
-                            <div class="d-flex align-items-center gap-4 mt-2">
-                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" class="rounded border border-secondary border-opacity-25" width="150" alt="OG Preview">
-                                <input class="form-control form-control-custom" type="file" id="ogImage">
+                    <div class="mb-3">
+                        <label class="form-label-admin">Meta Description</label>
+                        <textarea name="meta_description" rows="3" class="form-control form-control-admin"
+                                  placeholder="Short description for search results">{{ old('meta_description', $seo->meta_description ?? '') }}</textarea>
+                        <small class="text-secondary">Aim for about 150–160 characters.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-admin">Meta Keywords</label>
+                        <input type="text" name="meta_keyword" class="form-control form-control-admin"
+                               value="{{ old('meta_keyword', $seo->meta_keyword ?? '') }}"
+                               placeholder="Laravel, PHP, Web Developer">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label-admin">Open Graph Image</label>
+                        @if(!empty($seo?->media?->src))
+                            <div class="mb-2">
+                                <img src="{{ asset('storage/' . $seo->media->src) }}"
+                                     alt="OG"
+                                     class="rounded border"
+                                     style="max-width: 240px; max-height: 126px; object-fit: cover;">
                             </div>
-                            <small class="text-muted d-block mt-2">This image appears when your site is shared on social media (Facebook, Twitter, LinkedIn). Recommended size: 1200x630 pixels.</small>
-                        </div>
-
-                        <div class="text-end mt-5">
-                            <button type="submit" class="btn btn-primary px-5 btn-lg" style="background-color: var(--accent-indigo); border: none;">Save SEO Settings</button>
-                        </div>
-                    </form>
-                </div>
+                        @endif
+                        <input type="file" name="og_image" class="form-control form-control-admin" accept="image/*">
+                        <small class="text-secondary">Recommended 1200×630px for social previews.</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary-admin">
+                        <i class="ph ph-floppy-disk"></i> Save SEO Settings
+                    </button>
+                </form>
             </div>
         </div>
+    </div>
+</div>
 
 @endsection

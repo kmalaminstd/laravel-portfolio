@@ -2,34 +2,52 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\ContactMail;
 use App\Models\Contact;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
-    
-    public function create(Request $request){
-
+    public function create(Request $request)
+    {
         $attributes = $request->validate([
-            "name" => "nullable",
-            "email" => "required",
-            "subject" => "required",
-            "message" => "required"
+            'name' => 'nullable|string|max:255',
+            'email' => 'required|email|max:255',
+            'subject' => 'nullable|string|max:255',
+            'message' => 'required|string',
         ]);
+
+        $attributes['is_read'] = false;
 
         Contact::create($attributes);
 
-        Mail::to(env('MAIL_FROM_ADDRESS'))->send(new ContactMail($request->only('name', 'email', 'subject', 'message')));
-
-        return back();
-
+        return back()->with('success', 'Message sent successfully.');
     }
 
-    public function detroy(Contact $contact){
+    public function destroy(Contact $contact)
+    {
         $contact->delete();
-        return back();
+
+        return back()->with('success', 'Message deleted.');
     }
 
+    public function markRead(Contact $contact)
+    {
+        $contact->update(['is_read' => true]);
+
+        return back()->with('success', 'Marked as read.');
+    }
+
+    public function markUnread(Contact $contact)
+    {
+        $contact->update(['is_read' => false]);
+
+        return back()->with('success', 'Marked as unread.');
+    }
+
+    public function markAllRead()
+    {
+        Contact::where('is_read', false)->update(['is_read' => true]);
+
+        return back()->with('success', 'All messages marked as read.');
+    }
 }

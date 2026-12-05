@@ -2,61 +2,89 @@
 
 @section('content')
 
-        <div class="row g-4">
-            <!-- Add Skill Form -->
-            <div class="col-lg-4">
-                <div class="glass-card p-4">
-                    <h5 class="text-white mb-4">Add New Skill</h5>
-                    <form method="POST" action="/admin/tech-stack">
-                        @csrf
-                        <div class="mb-3">
-                            <label class="form-label">Skill Name</label>
-                            <input name="name" type="text" class="form-control form-control-custom" placeholder="e.g., React.js">
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label">Icon Class (Phosphor/FontAwesome)</label>
-                            <input type="text" name="icon" class="form-control form-control-custom" placeholder="e.g., ph-fill ph-file-js">
-                            <small class="text-muted mt-1 d-block">Find icons at phosphoricons.com</small>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100" style="background-color: var(--accent-indigo); border: none;">Save Skill</button>
-                    </form>
+<div class="page-header mb-4">
+    <div>
+        <h1>Tech Stack</h1>
+        <p>Skills and tools shown on your portfolio</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2 class="admin-card-title">Add Tech Stack</h2>
+            </div>
+            <div class="admin-card-body">
+                <form method="POST" action="{{ url('/admin/tech-stack') }}">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label-admin">Name</label>
+                        <input name="name" type="text" class="form-control form-control-admin" placeholder="e.g. Laravel" value="{{ old('name') }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label-admin">Icon (HTML or class)</label>
+                        <input name="icon" type="text" class="form-control form-control-admin"
+                               placeholder='e.g. &lt;i class="ph-fill ph-code"&gt;&lt;/i&gt;'
+                               value="{{ old('icon') }}" required>
+                        <small class="text-secondary">Phosphor or Font Awesome HTML snippet works.</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary-admin w-100">
+                        <i class="ph ph-plus"></i> Save
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="admin-card h-100">
+            <div class="admin-card-header">
+                <div>
+                    <h2 class="admin-card-title">All Tech Stacks</h2>
+                    <p class="admin-card-subtitle">{{ $techStacks->count() }} total</p>
                 </div>
             </div>
-
-            <!-- Existing Skills Grid -->
-            <div class="col-lg-8">
-                <div class="glass-card p-4 h-100">
-                    <h5 class="text-white mb-4">Existing Skills</h5>
-                    
-                    
-                    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
-                        @forelse ($techStacks as $tech)                            
-                            <div class="col">
-                                <div class="tech-card">
-                                    <div class="actions">
-                                        <a href="/admin/tech-stack/{{ $tech->id }}/edit" class="btn btn-sm text-info p-0 mx-1"><i class="ph ph-pencil-simple"></i></a>
-                                        <form method="POST" action="/admin/tech-stack/{{ $tech->id }}/delete">
-                                            @csrf
-                                            @method("DELETE")
-                                            <button class="btn btn-sm text-danger p-0 mx-1"><i class="ph ph-trash"></i></button>
-                                        </form>
-                                    </div>
-                                    {!! $tech->icon !!}
-                                    <h6 class="text-white mb-1">{{ $tech->name }}</h6>
-                                    <div class="progress mt-2" style="height: 5px; background-color: rgba(255,255,255,0.1);">
-                                        <div class="progress-bar bg-info" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+            <div class="admin-card-body">
+                @if($techStacks->isEmpty())
+                    <x-admin.empty-state
+                        icon="ph-code"
+                        title="No tech stacks yet"
+                        description="Add the tools and languages you use."
+                    />
+                @else
+                    <div class="row g-3">
+                        @foreach($techStacks as $tech)
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <div class="admin-card h-100 position-relative" style="box-shadow:none;">
+                                    <div class="admin-card-body text-center py-4">
+                                        <div class="d-flex justify-content-end gap-1 position-absolute top-0 end-0 p-2">
+                                            <a href="{{ url('/admin/tech-stack/' . $tech->id . '/edit') }}" class="btn btn-icon" title="Edit">
+                                                <i class="ph ph-pencil-simple"></i>
+                                            </a>
+                                            <form method="POST" action="{{ url('/admin/tech-stack/' . $tech->id . '/delete') }}" class="d-inline"
+                                                  onsubmit="return confirm('Delete this tech stack?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-icon danger" title="Delete">
+                                                    <i class="ph ph-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                        <div class="mb-2 fs-2 text-primary">
+                                            {!! $tech->icon !!}
+                                        </div>
+                                        <div class="fw-semibold">{{ $tech->name }}</div>
+                                        <div class="small text-secondary">{{ $tech->slug }}</div>
                                     </div>
                                 </div>
                             </div>
-                        @empty
-                            <p>There are no tech stacks</p>
-                        @endforelse
-                        
+                        @endforeach
                     </div>
-                    
-                </div>
+                @endif
             </div>
         </div>
-
+    </div>
+</div>
 
 @endsection

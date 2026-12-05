@@ -2,180 +2,289 @@
 
 @section('content')
 
-<!-- Dashboard Widgets -->
-        <div class="row g-4 mb-4">
-            <div class="col-md-3">
-                <div class="glass-card p-4">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div>
-                            <p class=" mb-1">Total Projects</p>
-                            <h3 class="text-white fw-bold mb-0">24</h3>
-                        </div>
-                        <div class="p-2 bg-info bg-opacity-10 rounded text-info">
-                            <i class="ph-fill ph-folder-open fs-3"></i>
-                        </div>
+<div class="page-header mb-4">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, Administrator</p>
+    </div>
+    <div class="page-header-actions">
+        <a href="{{ url('/admin/project') }}" class="btn btn-primary-admin">
+            <i class="ph ph-plus-circle"></i> Add Project
+        </a>
+        <a href="{{ url('/admin/messages') }}" class="btn btn-outline-admin">
+            <i class="ph ph-envelope-simple"></i> Messages
+        </a>
+    </div>
+</div>
+
+{{-- Statistics Cards --}}
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="admin-card stat-card h-100">
+            <div class="admin-card-body py-4 px-3">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="stat-label small text-muted">Total Projects</p>
+                        <h2 class="stat-value fw-bold mb-0">{{ $totalProjects }}</h2>
                     </div>
-                    <span class="text-success small"><i class="ph ph-trend-up"></i> +2 this month</span>
+                    <div class="stat-icon ms-auto">
+                        <i class="ph ph-folder-open fs-3 text-primary"></i>
+                    </div>
+                </div>
+                <p class="mt-2 small text-secondary">{{ $publishedProjects }} published · {{ $draftProjects }} draft</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="admin-card stat-card h-100">
+            <div class="admin-card-body py-4 px-3">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="stat-label small text-muted">Published</p>
+                        <h2 class="stat-value fw-bold mb-0 text-success">{{ $publishedProjects }}</h2>
+                    </div>
+                    <div class="stat-icon ms-auto">
+                        <i class="ph ph-check-circle fs-3 text-success"></i>
+                    </div>
+                </div>
+                <p class="mt-2 small text-secondary">Live on portfolio</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="admin-card stat-card h-100">
+            <div class="admin-card-body py-4 px-3">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="stat-label small text-muted">Draft Projects</p>
+                        <h2 class="stat-value fw-bold mb-0 text-warning">{{ $draftProjects }}</h2>
+                    </div>
+                    <div class="stat-icon ms-auto">
+                        <i class="ph ph-file-dashed fs-3 text-warning"></i>
+                    </div>
+                </div>
+                <p class="mt-2 small text-secondary">Pending review</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+        <div class="admin-card stat-card h-100">
+            <div class="admin-card-body py-4 px-3">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="stat-label small text-muted">Total Messages</p>
+                        <h2 class="stat-value fw-bold mb-0">{{ $totalMessages }}</h2>
+                    </div>
+                    <div class="stat-icon ms-auto">
+                        <i class="ph ph-envelope-simple fs-3 text-info"></i>
+                    </div>
+                </div>
+                <p class="mt-2 small text-secondary">Contact form submissions</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{-- Recent Messages --}}
+<div class="row g-3 mb-4">
+    <div class="col-lg-5">
+        <div class="admin-card h-100">
+            <div class="admin-card-header">
+                <div>
+                    <h2 class="admin-card-title">Recent Messages</h2>
+                    <p class="admin-card-subtitle">Latest contact form submissions</p>
+                </div>
+                <a href="{{ url('/admin/messages') }}" class="btn btn-sm btn-outline-secondary">View all</a>
+            </div>
+            <div class="admin-card-body py-0">
+                @if($recentMessages->isEmpty())
+                    <div class="empty-state py-4">
+                        <i class="ph ph-envelope-simple fs-4 mb-3 text-muted"></i>
+                        <h3 class="text-muted small">No messages yet</h3>
+                        <p class="text-muted small">Contact form submissions will show up here.</p>
+                    </div>
+                @else
+                    <div class="list-group list-group-flush">
+                        @foreach($recentMessages as $message)
+                            <a href="{{ url('/admin/messages') }}" class="list-item-admin">
+                                <div class="item-avatar">{{ strtoupper(substr($message->name ?? $message->email ?? '?', 0, 1)) }}</div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <span class="item-title text-truncate">{{ $message->name ?? 'Anonymous' }}</span>
+                                        <span class="item-meta flex-shrink-0">{{ $message->created_at?->diffForHumans() }}</span>
+                                    </div>
+                                    <div class="item-meta">{{ $message->email }}</div>
+                                    <div class="item-preview text-truncate">{{ $message->subject ?: \Illuminate\Support\Str::limit($message->message, 80) }}</div>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="admin-card h-100">
+            <div class="admin-card-header">
+                <div>
+                    <h2 class="admin-card-title">Quick Actions</h2>
+                    <p class="admin-card-subtitle">Common tasks</p>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="glass-card p-4">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div>
-                            <p class=" mb-1">Unread Messages</p>
-                            <h3 class="text-white fw-bold mb-0">12</h3>
-                        </div>
-                        <div class="p-2 bg-warning bg-opacity-10 rounded text-warning">
-                            <i class="ph-fill ph-envelope-simple-open fs-3"></i>
-                        </div>
+            <div class="admin-card-body">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <a href="{{ url('/admin/project') }}" class="quick-action">
+                            <div class="qa-icon"><i class="ph ph-plus"></i></div>
+                            <div>
+                                <div class="qa-title">Manage Projects</div>
+                                <div class="qa-desc">Add or edit portfolio work</div>
+                            </div>
+                        </a>
                     </div>
-                    <span class="text-danger small"><i class="ph ph-trend-down"></i> -5 this week</span>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="glass-card p-4">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div>
-                            <p class=" mb-1">Profile Views</p>
-                            <h3 class="text-white fw-bold mb-0">1,204</h3>
-                        </div>
-                        <div class="p-2 bg-primary bg-opacity-10 rounded text-primary">
-                            <i class="ph-fill ph-eye fs-3"></i>
-                        </div>
+                    <div class="col-sm-6">
+                        <a href="{{ url('/admin/messages') }}" class="quick-action">
+                            <div class="qa-icon"><i class="ph ph-envelope-simple"></i></div>
+                            <div>
+                                <div class="qa-title">Inbox</div>
+                                <div class="qa-desc">{{ $totalMessages }} total message{{ $totalMessages === 1 ? '' : 's' }}</div>
+                            </div>
+                        </a>
                     </div>
-                    <span class="text-success small"><i class="ph ph-trend-up"></i> +15% vs last month</span>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="glass-card p-4">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div>
-                            <p class=" mb-1">Skills Listed</p>
-                            <h3 class="text-white fw-bold mb-0">15</h3>
-                        </div>
-                        <div class="p-2 bg-success bg-opacity-10 rounded text-success">
-                            <i class="ph-fill ph-code fs-3"></i>
-                        </div>
+                    <div class="col-sm-6">
+                        <a href="{{ url('/admin/tech-stack') }}" class="quick-action">
+                            <div class="qa-icon"><i class="ph ph-code"></i></div>
+                            <div>
+                                <div class="qa-title">Tech Stack</div>
+                                <div class="qa-desc">Skills & tools you use</div>
+                            </div>
+                        </a>
                     </div>
-                    <span class=" small">Updated 2 days ago</span>
+                    <div class="col-sm-6">
+                        <a href="{{ url('/admin/general') }}" class="quick-action">
+                            <div class="qa-icon"><i class="ph ph-gear"></i></div>
+                            <div>
+                                <div class="qa-title">General Settings</div>
+                                <div class="qa-desc">Profile, links & contact info</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-6">
+                        <a href="{{ url('/admin/seo') }}" class="quick-action">
+                            <div class="qa-icon"><i class="ph ph-globe"></i></div>
+                            <div>
+                                <div class="qa-title">SEO Settings</div>
+                                <div class="qa-desc">Meta titles & descriptions</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-6">
+                        <a href="{{ url('/') }}" target="_blank" class="quick-action">
+                            <div class="qa-icon"><i class="ph ph-arrow-square-out"></i></div>
+                            <div>
+                                <div class="qa-title">View Website</div>
+                                <div class="qa-desc">Open the public portfolio</div>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
+</div>
 
-        <!-- Charts & Tables -->
-        <div class="row g-4">
-            <!-- Visitors Chart -->
-            <div class="col-lg-8">
-                <div class="glass-card p-4 h-100">
-                    <h5 class="text-white mb-4">Visitor Analytics</h5>
-                    <canvas id="visitorsChart" height="100"></canvas>
-                </div>
-            </div>
-
-            <!-- Recent Messages -->
-            <div class="col-lg-4">
-                <div class="glass-card p-4 h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h5 class="text-white mb-0">Recent Messages</h5>
-                        <a href="#" class="text-info text-decoration-none small">View All</a>
-                    </div>
-                    
-                    <div class="d-flex flex-column gap-3">
-                        <div class="p-3 bg-dark rounded border border-secondary border-opacity-25">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="text-white fw-medium small">John Doe</span>
-                                <span class="" style="font-size: 10px;">2 hours ago</span>
-                            </div>
-                            <p class=" small mb-0 text-truncate">I have a Laravel project I need help with...</p>
-                        </div>
-                        <div class="p-3 bg-dark rounded border border-secondary border-opacity-25">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="text-white fw-medium small">Sarah Smith</span>
-                                <span class="" style="font-size: 10px;">Yesterday</span>
-                            </div>
-                            <p class=" small mb-0 text-truncate">Looking for an API developer for our startup.</p>
-                        </div>
-                        <div class="p-3 bg-dark rounded border border-secondary border-opacity-25 opacity-75">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class=" fw-medium small">Mike Johnson</span>
-                                <span class="" style="font-size: 10px;">3 days ago</span>
-                            </div>
-                            <p class=" small mb-0 text-truncate">Can you help us migrate to Vue 3?</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Recent Projects Table -->
-            <div class="col-12">
-                <div class="glass-card p-4">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h5 class="text-white mb-0">Manage Projects</h5>
-                        <button class="btn btn-primary btn-sm px-3" style="background-color: var(--accent-indigo); border: none;">+ Add Project</button>
-                    </div>
-                    
-                    <div class="table-responsive">
-                        <table class="table table-custom table-borderless">
-                            <thead>
-                                <tr>
-                                    <th>Project Name</th>
-                                    <th>Category</th>
-                                    <th>Date Added</th>
-                                    <th>Status</th>
-                                    <th class="text-end">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="rounded" width="40" height="40" style="object-fit: cover;">
-                                            <span class="text-white">E-Commerce SaaS Platform</span>
-                                        </div>
-                                    </td>
-                                    <td><span class="badge bg-secondary bg-opacity-25 text-light">Laravel, Vue</span></td>
-                                    <td>Oct 12, 2025</td>
-                                    <td><span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">Published</span></td>
-                                    <td class="text-end">
-                                        <button class="btn btn-sm btn-outline-info border-0"><i class="ph ph-pencil-simple"></i></button>
-                                        <button class="btn btn-sm btn-outline-danger border-0"><i class="ph ph-trash"></i></button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="rounded" width="40" height="40" style="object-fit: cover;">
-                                            <span class="text-white">University Management System</span>
-                                        </div>
-                                    </td>
-                                    <td><span class="badge bg-secondary bg-opacity-25 text-light">PHP, MySQL</span></td>
-                                    <td>Sep 05, 2025</td>
-                                    <td><span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">Published</span></td>
-                                    <td class="text-end">
-                                        <button class="btn btn-sm btn-outline-info border-0"><i class="ph ph-pencil-simple"></i></button>
-                                        <button class="btn btn-sm btn-outline-danger border-0"><i class="ph ph-trash"></i></button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="rounded" width="40" height="40" style="object-fit: cover;">
-                                            <span class="text-white">Payment Gateway API</span>
-                                        </div>
-                                    </td>
-                                    <td><span class="badge bg-secondary bg-opacity-25 text-light">API, Laravel</span></td>
-                                    <td>Aug 20, 2025</td>
-                                    <td><span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25">Draft</span></td>
-                                    <td class="text-end">
-                                        <button class="btn btn-sm btn-outline-info border-0"><i class="ph ph-pencil-simple"></i></button>
-                                        <button class="btn btn-sm btn-outline-danger border-0"><i class="ph ph-trash"></i></button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+{{-- Recent Projects --}}
+<div class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h2 class="admin-card-title">Recent Projects</h2>
+            <p class="admin-card-subtitle">Latest portfolio entries</p>
         </div>
+        <a href="{{ url('/admin/project') }}" class="btn btn-sm btn-outline-admin">View all</a>
+    </div>
+    <div class="admin-card-body p-0">
+        @if($recentProjects->isEmpty())
+            <x-admin.empty-state
+                icon="ph-folder-open"
+                title="No projects yet"
+                description="Create your first project to showcase your work."
+            >
+                <x-slot:action>
+                    <a href="{{ url('/admin/project') }}" class="btn btn-primary-admin">
+                        <i class="ph ph-plus-circle"></i> Add Project
+                    </a>
+                </x-slot:action>
+            </x-admin.empty-state>
+        @else
+            <div class="table-responsive">
+                <table class="table table-admin align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Added</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($recentProjects as $project)
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        @php
+                                            $featured = $project->projectMedia->first(fn ($pm) => $pm->media && $pm->media->featured)
+                                                ?? $project->projectMedia->first();
+                                            $thumbSrc = $featured?->media?->src;
+                                        @endphp
+                                        @if($thumbSrc)
+                                            <img
+                                                src="{{ asset('storage/' . $thumbSrc) }}"
+                                                alt=""
+                                                width="40"
+                                                height="40"
+                                                class="rounded"
+                                                style="object-fit: cover;">
+                                        @else
+                                            <div class="rounded d-flex align-items-center justify-content-center"
+                                                 style="width:40px;height:40px;background:var(--primary-soft);color:var(--primary);">
+                                                <i class="ph ph-folder"></i>
+                                            </div>
+                                        @endif
+                                        <span class="fw-semibold">{{ $project->title }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-secondary">{{ $project->category->name ?? '—' }}</span>
+                                </td>
+                                <td>
+                                    @if($project->status)
+                                        <span class="badge-status published">Published</span>
+                                    @else
+                                        <span class="badge-status draft">Draft</span>
+                                    @endif
+                                </td>
+                                <td class="text-secondary small">
+                                    {{ $project->created_at?->format('M j, Y') }}
+                                </td>
+                                <td class="text-end">
+                                    <a href="{{ url('/admin/project/' . $project->id . '/edit') }}"
+                                       class="btn btn-icon"
+                                       title="Edit">
+                                        <i class="ph ph-pencil-simple"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </div>
+</div>
 
 @endsection

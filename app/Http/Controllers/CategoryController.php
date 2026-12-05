@@ -8,52 +8,49 @@ use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
-    
-
-    public function create(Request $request){
-
-        // dd($request); 
-
+    public function create(Request $request)
+    {
         $request->validate([
-            "name" => 'required'
+            'name' => 'required|string|max:255',
         ]);
-
-        $slug = Str::slug($request->name);
 
         Category::create([
-            "name" => $request->name,
-            "slug" => $slug
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
         ]);
 
-        return back();
-
+        return back()->with('success', 'Category created.');
     }
 
-    public function edit(Category $category){
-        return view('admin.category-edit', compact('category'));
+    public function edit(Category $category)
+    {
+        $pageTitle = 'Edit Category';
+        $breadcrumbs = [
+            ['label' => 'Categories', 'url' => url('/admin/category')],
+            ['label' => $category->name],
+        ];
+
+        return view('admin.category-edit', compact('category', 'pageTitle', 'breadcrumbs'));
     }
 
-    public function update(Category $category, Request $request){
-
+    public function update(Category $category, Request $request)
+    {
         $request->validate([
-            "name" => 'required'
+            'name' => 'required|string|max:255',
         ]);
-
-        $slug = Str::slug($request->name);
 
         $category->update([
-            "name" => $request->name,
-            "slug" => $slug
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
         ]);
 
-        return redirect('/admin/category');
-
+        return redirect('/admin/category')->with('success', 'Category updated.');
     }
 
-    public function destroy(Category $category){
+    public function destroy(Category $category)
+    {
         $category->delete();
 
-        return redirect('/admin/category');
+        return redirect('/admin/category')->with('success', 'Category deleted.');
     }
-
 }
