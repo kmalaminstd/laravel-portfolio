@@ -23,6 +23,8 @@
     <meta name="twitter:title" content="@yield('meta-title', 'K.M. AL-AMIN | PHP & Laravel Developer')">
     <meta name="twitter:description" content="@yield('meta-description', $seoSettings?->meta_description ?? 'Portfolio of K.M. AL-AMIN, a professional Web Developer focused on PHP and Laravel development.')">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
     <!-- CSRF Token for AJAX requests -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -71,6 +73,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/js/all.js" integrity="sha512-YbiNgTNv2GVfwJwqGr9Xv9xWzPIEwaDOv3f2S6HFbRVeo/xuM87nKqkmBPctPP3sbvxv3EpNIRss+3gjEJbVrA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
     <!-- Custom JS -->
     <script src="{{ asset('assets/home/js/main.js') }}"></script>
     <script src="{{ asset('assets/home/js/animation.js') }}"></script>

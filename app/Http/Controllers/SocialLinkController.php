@@ -57,6 +57,13 @@ class SocialLinkController extends Controller
      */
     public function update(Request $request, SocialLink $socialLink)
     {
+    
+        if($request->is_active === "on"){
+            $request['is_active'] = true;
+        }else{
+            $request['is_active'] = false;
+        }
+
         $request->validate([
             'platform' => 'required|string|max:50',
             'label' => 'required|string|max:100',
@@ -65,6 +72,8 @@ class SocialLinkController extends Controller
             'sort_order' => 'nullable|integer|min:0',
             'is_active' => 'nullable|boolean',
         ]);
+
+        
 
         $socialLink->update($request->all());
 
