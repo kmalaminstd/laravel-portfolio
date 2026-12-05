@@ -23,7 +23,7 @@
         </div>
 
         <h1 class="hero-title">
-            K.M. <em>AL-AMIN</em>
+            K.M. <em class="text-gradient">AL-AMIN</em>
         </h1>
 
         <p class="hero-lead">
@@ -89,93 +89,111 @@
 
 {{-- ============ JOURNEY ============ --}}
 @if(isset($experiences) && $experiences->count())
-<section class="section" style="background: var(--surface);">
+<section class="section section-tint-violet" id="experience">
     <div class="container-site">
         <div class="section-head">
             <div>
                 <p class="eyebrow gs_reveal">Experience</p>
                 <h2 class="section-title gs_reveal">Professional <em>journey</em></h2>
             </div>
+            <p class="section-desc gs_reveal_up">Roles, impact, and the systems I've shipped along the way.</p>
         </div>
 
-        @foreach($experiences as $experience)
-        <div class="journey-block gs_reveal_up" @if(!$loop->first) style="margin-top: 2.5rem;" @endif>
-            <div class="journey-side">
-                <div class="role">{{ $experience->position }}</div>
-                <div class="company">
-                    @if($experience->company_website)
-                        <a href="{{ $experience->company_website }}" target="_blank" rel="noopener">{{ $experience->company_name }}</a>
-                    @else
-                        {{ $experience->company_name }}
-                    @endif
+        <div class="timeline">
+            @foreach($experiences as $experience)
+            <article class="timeline-item gs_reveal_up" data-index="{{ $loop->iteration }}">
+                <div class="timeline-marker">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-year">
+                        {{ $experience->start_date?->format('Y') ?? '' }}
+                    </span>
                 </div>
-                <div class="period">
-                    <i class="ph ph-calendar-blank"></i>
-                    {{ $experience->start_date?->format('M Y') }}
-                    —
-                    {{ $experience->is_current ? 'Present' : $experience->end_date?->format('M Y') }}
-                    @if($experience->employment_type)
-                        · {{ ucfirst(str_replace('-', ' ', $experience->employment_type)) }}
-                    @endif
-                </div>
-                @if($experience->location)
-                    <div class="period"><i class="ph ph-map-pin"></i> {{ $experience->location }}</div>
-                @endif
-                @if(count($experience->technologiesList()))
-                <div class="journey-tech">
-                    @foreach($experience->technologiesList() as $tech)
-                        <span class="tech-chip">{{ $tech }}</span>
-                    @endforeach
-                </div>
-                @endif
-            </div>
-            <div>
-                @if(count($experience->responsibilitiesList()))
-                    <p class="eyebrow" style="margin-bottom: 1rem;">Responsibilities & outcomes</p>
-                    <ul class="journey-list">
+                <div class="timeline-card">
+                    <div class="timeline-card-top">
+                        <div>
+                            <h3 class="timeline-role">{{ $experience->position }}</h3>
+                            <div class="timeline-company">
+                                @if($experience->company_website)
+                                    <a href="{{ $experience->company_website }}" target="_blank" rel="noopener">{{ $experience->company_name }} <i class="ph ph-arrow-up-right"></i></a>
+                                @else
+                                    {{ $experience->company_name }}
+                                @endif
+                            </div>
+                        </div>
+                        <div class="timeline-meta">
+                            <span class="timeline-badge">
+                                <i class="ph ph-calendar-blank"></i>
+                                {{ $experience->start_date?->format('M Y') }}
+                                —
+                                {{ $experience->is_current ? 'Present' : $experience->end_date?->format('M Y') }}
+                            </span>
+                            @if($experience->employment_type)
+                                <span class="timeline-badge timeline-badge-soft">
+                                    {{ ucfirst(str_replace('-', ' ', $experience->employment_type)) }}
+                                </span>
+                            @endif
+                            @if($experience->location)
+                                <span class="timeline-badge timeline-badge-soft">
+                                    <i class="ph ph-map-pin"></i> {{ $experience->location }}
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+
+                    @if(count($experience->responsibilitiesList()))
+                    <ul class="timeline-list">
                         @foreach($experience->responsibilitiesList() as $item)
                             <li>{{ $item }}</li>
                         @endforeach
                     </ul>
-                @endif
-            </div>
+                    @endif
+
+                    @if(count($experience->technologiesList()))
+                    <div class="timeline-tech">
+                        @foreach($experience->technologiesList() as $tech)
+                            <span class="tech-chip">{{ $tech }}</span>
+                        @endforeach
+                    </div>
+                    @endif
+                </div>
+            </article>
+            @endforeach
         </div>
-        @endforeach
     </div>
 </section>
 @endif
 
 @if(isset($educations) && $educations->count())
-<section class="section">
+<section class="section" id="education">
     <div class="container-site">
         <div class="section-head">
             <div>
                 <p class="eyebrow gs_reveal">Education</p>
                 <h2 class="section-title gs_reveal">Academic <em>background</em></h2>
             </div>
+            <p class="section-desc gs_reveal_up">Foundations that shape how I approach problems and systems.</p>
         </div>
-        <div class="row g-4">
+
+        <div class="edu-rail">
             @foreach($educations as $education)
-            <div class="col-md-6 gs_reveal_up">
-                <div class="journey-block" style="height: 100%;">
-                    <div class="role">{{ $education->degree }}</div>
-                    <div class="company">{{ $education->institution }}</div>
+            <article class="edu-panel gs_reveal_up" data-index="{{ $loop->iteration }}">
+                <div class="edu-panel-year">
+                    <span class="edu-year-start">{{ $education->start_date?->format('Y') ?? '—' }}</span>
+                    <span class="edu-year-line"></span>
+                    <span class="edu-year-end">{{ $education->is_current ? 'Now' : ($education->end_date?->format('Y') ?? '') }}</span>
+                </div>
+                <div class="edu-panel-body">
+                    <div class="edu-panel-index">0{{ $loop->iteration }}</div>
+                    <h3 class="edu-degree">{{ $education->degree }}</h3>
+                    <div class="edu-institution">{{ $education->institution }}</div>
                     @if($education->department)
-                        <div class="period">{{ $education->department }}</div>
+                        <div class="edu-dept">{{ $education->department }}</div>
                     @endif
-                    <div class="period">
-                        <i class="ph ph-calendar-blank"></i>
-                        {{ $education->start_date?->format('Y') ?? '' }}
-                        @if($education->start_date || $education->end_date || $education->is_current)
-                            —
-                        @endif
-                        {{ $education->is_current ? 'Present' : ($education->end_date?->format('Y') ?? '') }}
-                    </div>
                     @if($education->description)
-                        <p style="margin-top: 0.75rem;">{{ $education->description }}</p>
+                        <p class="edu-desc">{{ $education->description }}</p>
                     @endif
                 </div>
-            </div>
+            </article>
             @endforeach
         </div>
     </div>
@@ -183,7 +201,7 @@
 @endif
 
 @if(isset($certifications) && $certifications->count())
-<section class="section" style="background: var(--surface);">
+<section class="section section-tint-mint">
     <div class="container-site">
         <div class="section-head">
             <div>
@@ -191,21 +209,19 @@
                 <h2 class="section-title gs_reveal">Certifications</h2>
             </div>
         </div>
-        <div class="row g-3">
+        <div class="cert-grid">
             @foreach($certifications as $cert)
-            <div class="col-md-6 col-lg-4 gs_reveal_up">
-                <div class="journey-block" style="height: 100%;">
-                    <div class="role">{{ $cert->name }}</div>
-                    <div class="company">{{ $cert->issuing_organization }}</div>
-                    @if($cert->issue_date)
-                        <div class="period"><i class="ph ph-calendar-blank"></i> {{ $cert->issue_date->format('M Y') }}</div>
-                    @endif
-                    @if($cert->credential_url)
-                        <div style="margin-top: 0.75rem;">
-                            <a href="{{ $cert->credential_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Verify <i class="ph ph-arrow-up-right"></i></a>
-                        </div>
-                    @endif
-                </div>
+            <div class="cert-card gs_reveal_up">
+                <div class="role">{{ $cert->name }}</div>
+                <div class="company">{{ $cert->issuing_organization }}</div>
+                @if($cert->issue_date)
+                    <div class="period"><i class="ph ph-calendar-blank"></i> {{ $cert->issue_date->format('M Y') }}</div>
+                @endif
+                @if($cert->credential_url)
+                    <div style="margin-top: 0.75rem;">
+                        <a href="{{ $cert->credential_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Verify <i class="ph ph-arrow-up-right"></i></a>
+                    </div>
+                @endif
             </div>
             @endforeach
         </div>
@@ -267,7 +283,7 @@
 </section>
 
 {{-- ============ FEATURED PROJECTS ============ --}}
-<section class="section" id="projects" style="background: var(--surface);">
+<section class="section section-tint-coral" id="projects">
     <div class="container-site">
         <div class="section-head">
             <div>
@@ -342,7 +358,7 @@
 @endif
 
 @if(isset($testimonials) && $testimonials->count())
-<section class="section" style="background: var(--surface);">
+<section class="section section-tint-violet">
     <div class="container-site">
         <div class="section-head">
             <div>
@@ -350,21 +366,19 @@
                 <h2 class="section-title gs_reveal">What clients <em>say</em></h2>
             </div>
         </div>
-        <div class="row g-4">
+        <div class="edu-grid">
             @foreach($testimonials as $testimonial)
-            <div class="col-md-6 col-lg-4 gs_reveal_up">
-                <div class="journey-block" style="height:100%;">
-                    <div class="period" style="margin-bottom:0.75rem;">
-                        @for($i = 0; $i < (int)$testimonial->rating; $i++)
-                            <i class="ph-fill ph-star" style="color: var(--accent);"></i>
-                        @endfor
-                    </div>
-                    <p style="margin-bottom: 1rem;">“{{ $testimonial->content }}”</p>
-                    <div class="role" style="font-size:1rem;">{{ $testimonial->client_name }}</div>
-                    <div class="company">
-                        {{ $testimonial->client_designation }}
-                        @if($testimonial->company) · {{ $testimonial->company }}@endif
-                    </div>
+            <div class="testimonial-card gs_reveal_up">
+                <div class="stars">
+                    @for($i = 0; $i < (int)$testimonial->rating; $i++)
+                        <i class="ph-fill ph-star"></i>
+                    @endfor
+                </div>
+                <p class="quote">“{{ $testimonial->content }}”</p>
+                <div class="client-name">{{ $testimonial->client_name }}</div>
+                <div class="client-meta">
+                    {{ $testimonial->client_designation }}
+                    @if($testimonial->company) · {{ $testimonial->company }}@endif
                 </div>
             </div>
             @endforeach
@@ -373,8 +387,9 @@
 </section>
 @endif
 
+
 {{-- ============ CTA / CONTACT TEASER ============ --}}
-<section class="section" style="background: var(--bg-dark); color: #fff;">
+<section class="section cta-band" style="color: #fff;">
     <div class="container-site" style="text-align: center; max-width: 720px;">
         <p class="eyebrow gs_reveal" style="color: rgba(255,255,255,0.45);">Next step</p>
         <h2 class="section-title gs_reveal" style="color: #fff; margin-bottom: 1.25rem;">
