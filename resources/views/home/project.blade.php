@@ -1,5 +1,9 @@
 @extends('layouts/home-layout')
 
+@section('meta-title', $project->title ?? 'Project Details')
+@section('meta-description', $project->short_summary ?? 'Project details by K.M. AL-AMIN')
+@section('meta-keywords', $project->title ?? 'project, laravel, php, web development')
+
 @section('content')
 
 <section class="project-detail-hero">
@@ -68,6 +72,20 @@
                     <p class="prose">{{ $project->challenge->description }}</p>
                 </div>
                 @endif
+
+                @if($project?->feature?->count())
+                <div class="gs_reveal_up" style="margin-top: 2rem;">
+                    <h3>Key features</h3>
+                    <ul class="process-list">
+                        @foreach ($project->feature as $feature)
+                            <li>
+                                <i class="ph-fill ph-check-circle"></i>
+                                <span>{{ $feature->name }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+                @endif
             </div>
 
             <aside class="detail-sidebar">
@@ -111,6 +129,25 @@
                         <a href="/projects" class="btn btn-outline btn-sm" style="justify-content:center;">All projects</a>
                     </div>
                 </div>
+
+                <div class="detail-panel gs_reveal_right">
+                    <h5>Share</h5>
+                    <div class="d-flex gap-2" style="margin-top: 0.5rem;">
+                        @php $projectUrl = url('/project/' . $project->id) @endphp
+                        <a href="https://twitter.com/intent/tweet?text={{ urlencode($project->title) }}&url={{ urlencode($projectUrl) }}" target="_blank" rel="noopener" class="share-btn" aria-label="Share on Twitter">
+                            <i class="ph ph-logo-x"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($projectUrl) }}" target="_blank" rel="noopener" class="share-btn" aria-label="Share on LinkedIn">
+                            <i class="ph ph-logo-linkedin"></i>
+                        </a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($projectUrl) }}" target="_blank" rel="noopener" class="share-btn" aria-label="Share on Facebook">
+                            <i class="ph ph-logo-facebook"></i>
+                        </a>
+                        <button class="share-btn" onclick="copyProjectUrl('{{ $projectUrl }}')" aria-label="Copy link">
+                            <i class="ph ph-link"></i>
+                        </button>
+                    </div>
+                </div>
             </aside>
         </div>
     </div>
@@ -145,6 +182,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+function copyProjectUrl(url) {
+    navigator.clipboard.writeText(url).then(() => {
+        if (typeof showToast === 'function') {
+            showToast('success', 'Link copied to clipboard!');
+        } else {
+            alert('Link copied to clipboard!');
+        }
+    }).catch(() => {
+        if (typeof showToast === 'function') {
+            showToast('error', 'Failed to copy link.');
+        } else {
+            alert('Failed to copy link.');
+        }
+    });
+}
 </script>
 @endpush
 

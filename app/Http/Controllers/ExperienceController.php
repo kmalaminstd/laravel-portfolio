@@ -10,12 +10,23 @@ class ExperienceController extends Controller
 {
     public function index()
     {
-        $experiences = Experience::ordered()->get();
+        $experiences = Experience::ordered()->paginate(10);
 
         return view('admin.experiences.index', [
             'experiences' => $experiences,
             'pageTitle' => 'Experience',
             'breadcrumbs' => [['label' => 'Experience']],
+        ]);
+    }
+
+    public function create()
+    {
+        return view('admin.experiences.create', [
+            'pageTitle' => 'Add Experience',
+            'breadcrumbs' => [
+                ['label' => 'Experience', 'url' => url('/admin/experience')],
+                ['label' => 'Create'],
+            ],
         ]);
     }
 

@@ -116,6 +116,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function()
 
     Route::controller(ExperienceController::class)->group(function () {
         Route::get('/experience', 'index');
+        Route::get('/experience/create', 'create');
         Route::post('/experience', 'store');
         Route::get('/experience/{experience}/edit', 'edit');
         Route::put('/experience/{experience}', 'update');
@@ -124,6 +125,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function()
 
     Route::controller(EducationController::class)->group(function () {
         Route::get('/education', 'index');
+        Route::get('/education/create', 'create');
         Route::post('/education', 'store');
         Route::get('/education/{education}/edit', 'edit');
         Route::put('/education/{education}', 'update');
@@ -132,6 +134,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function()
 
     Route::controller(CertificationController::class)->group(function () {
         Route::get('/certification', 'index');
+        Route::get('/certification/create', 'create');
         Route::post('/certification', 'store');
         Route::get('/certification/{certification}/edit', 'edit');
         Route::put('/certification/{certification}', 'update');
@@ -140,6 +143,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function()
 
     Route::controller(ServiceController::class)->group(function () {
         Route::get('/service', 'index');
+        Route::get('/service/create', 'create');
         Route::post('/service', 'store');
         Route::get('/service/{service}/edit', 'edit');
         Route::put('/service/{service}', 'update');
@@ -148,6 +152,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth','admin']], function()
 
     Route::controller(TestimonialController::class)->group(function () {
         Route::get('/testimonial', 'index');
+        Route::get('/testimonial/create', 'create');
         Route::post('/testimonial', 'store');
         Route::get('/testimonial/{testimonial}/edit', 'edit');
         Route::put('/testimonial/{testimonial}', 'update');

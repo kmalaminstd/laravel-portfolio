@@ -10,12 +10,23 @@ class CertificationController extends Controller
 {
     public function index()
     {
-        $certifications = Certification::ordered()->get();
+        $certifications = Certification::ordered()->paginate(10);
 
         return view('admin.certifications.index', [
             'certifications' => $certifications,
             'pageTitle' => 'Certifications',
             'breadcrumbs' => [['label' => 'Certifications']],
+        ]);
+    }
+
+    public function create()
+    {
+        return view('admin.certifications.create', [
+            'pageTitle' => 'Add Certification',
+            'breadcrumbs' => [
+                ['label' => 'Certifications', 'url' => url('/admin/certification')],
+                ['label' => 'Create'],
+            ],
         ]);
     }
 

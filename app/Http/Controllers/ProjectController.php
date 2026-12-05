@@ -242,6 +242,7 @@ class ProjectController extends Controller
     
 
     public function details(Project $project){
+        $project->load(['techStacks', 'projectMedia.media', 'category', 'process', 'challenge', 'feature']);
         return view('home.project', compact(['project']));
     }
 

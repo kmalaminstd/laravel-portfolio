@@ -1693,6 +1693,63 @@ textarea.form-control-custom {
     color: var(--bg);
 }
 
+/* Nav socials */
+.nav-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 1rem;
+}
+
+.nav-socials a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-strong);
+    border-radius: 50%;
+    font-size: 1rem;
+    color: var(--ink-soft);
+    transition: all 0.25s var(--ease);
+}
+
+.nav-socials a:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    transform: translateY(-2px);
+}
+
+/* Nav mobile socials */
+.nav-mobile-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: var(--border);
+}
+
+.nav-mobile-socials a {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-strong);
+    border-radius: 50%;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    transition: all 0.25s var(--ease);
+}
+
+.nav-mobile-socials a:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+}
+
 /* Availability pulse stays green */
 .avail-pill .dot { background: #3DBF6A; }
 
@@ -2027,6 +2084,28 @@ textarea.form-control-custom {
 .article-content .prose th {
     background: var(--bg-warm);
     font-weight: 600;
+}
+
+/* Share buttons */
+.share-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-strong);
+    border-radius: 50%;
+    font-size: 1rem;
+    color: var(--ink-soft);
+    transition: all 0.25s var(--ease);
+    background: transparent;
+}
+
+.share-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    transform: translateY(-2px);
 }
 
 .article-footer {

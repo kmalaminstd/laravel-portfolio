@@ -1,5 +1,9 @@
 @extends('layouts.home-layout')
 
+@section('meta-title', 'Blog')
+@section('meta-description', 'Thoughts, tutorials, and insights on development by K.M. AL-AMIN')
+@section('meta-keywords', 'blog, development, laravel, php, web development, tutorials')
+
 @section('content')
 
 <!-- Blog Section -->

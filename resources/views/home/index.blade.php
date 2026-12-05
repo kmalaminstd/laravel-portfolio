@@ -1,5 +1,9 @@
 @extends('layouts/home-layout')
 
+@section('meta-title', 'K.M. AL-AMIN | PHP & Laravel Developer')
+@section('meta-description', 'Portfolio of K.M. AL-AMIN, a professional Web Developer focused on PHP and Laravel development.')
+@section('meta-keywords', 'php developer, laravel developer, web developer, backend developer, full stack developer, k.m. al-amin')
+
 @section('content')
 
 {{-- ============ HERO ============ --}}

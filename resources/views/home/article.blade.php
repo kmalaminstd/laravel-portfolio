@@ -1,5 +1,9 @@
 @extends('layouts.home-layout')
 
+@section('meta-title', $article->title)
+@section('meta-description', $article->excerpt ?? $article->meta_description ?? 'Read ' . $article->title . ' by K.M. AL-AMIN')
+@section('meta-keywords', $article->meta_keywords ?? '')
+
 @section('content')
 
 <!-- Article Detail -->
@@ -48,6 +52,25 @@
                     </div>
                 </div>
 
+                <!-- Share -->
+                <div class="d-flex align-items-center gap-3 mb-4" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.5rem 0;">
+                    <span class="text-secondary small fw-medium">Share:</span>
+                    <div class="d-flex gap-2">
+                        <a href="https://twitter.com/intent/tweet?text={{ urlencode($article->title) }}&url={{ urlencode($article->url) }}" target="_blank" rel="noopener" class="share-btn" aria-label="Share on Twitter">
+                            <i class="ph ph-logo-x"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($article->url) }}" target="_blank" rel="noopener" class="share-btn" aria-label="Share on LinkedIn">
+                            <i class="ph ph-logo-linkedin"></i>
+                        </a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($article->url) }}" target="_blank" rel="noopener" class="share-btn" aria-label="Share on Facebook">
+                            <i class="ph ph-logo-facebook"></i>
+                        </a>
+                        <button class="share-btn" onclick="copyArticleUrl('{{ $article->url }}')" aria-label="Copy link">
+                            <i class="ph ph-link"></i>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Navigation -->
                 <hr class="my-5">
                 <div class="d-flex justify-content-between">
@@ -59,5 +82,25 @@
         </div>
     </div>
 </article>
+
+@push('js')
+<script>
+function copyArticleUrl(url) {
+    navigator.clipboard.writeText(url).then(() => {
+        if (typeof showToast === 'function') {
+            showToast('success', 'Link copied to clipboard!');
+        } else {
+            alert('Link copied to clipboard!');
+        }
+    }).catch(() => {
+        if (typeof showToast === 'function') {
+            showToast('error', 'Failed to copy link.');
+        } else {
+            alert('Failed to copy link.');
+        }
+    });
+}
+</script>
+@endpush
 
 @endsection

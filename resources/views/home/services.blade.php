@@ -1,4 +1,8 @@
-@extends('layouts/home-layout')
+@extends('layouts.home-layout')
+
+@section('meta-title', 'Services')
+@section('meta-description', 'Practical web solutions focused on Laravel backends, custom applications, and maintainable systems.')
+@section('meta-keywords', 'services, laravel development, php development, web applications, backend development, api development')
 
 @section('content')
 

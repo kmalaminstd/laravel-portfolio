@@ -141,7 +141,7 @@
             </div>
             @if($messages->hasPages())
                 <div class="p-3 border-top">
-                    {{ $messages->links() }}
+                    {{ $messages->links('vendor.pagination.bootstrap-4') }}
                 </div>
             @endif
         @endif
@@ -149,7 +149,7 @@
 </div>
 
 {{-- Message View Modals --}}
-@foreach($messages as $message)
+@forelse($messages as $message)
     <div class="modal fade" id="messageModal{{ $message->id }}" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content" style="border-radius: var(--radius-lg); border: 1px solid var(--card-border);">
@@ -188,6 +188,10 @@
                 </div>
             </div>
         </div>
+    </div>
+@empty
+    <div>
+        <p>There are no messages.</p>
     </div>
 @endforelse
 

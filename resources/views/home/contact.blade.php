@@ -1,5 +1,9 @@
 @extends('layouts/home-layout')
 
+@section('meta-title', 'Contact')
+@section('meta-description', 'Have a project in mind or want to talk through an idea? Send a message — I usually reply within a day.')
+@section('meta-keywords', 'contact, hire laravel developer, hire php developer, web development services, project inquiry')
+
 @section('content')
 
 <section class="contact-hero">
@@ -39,15 +43,12 @@
                 </div>
 
                 <div class="contact-socials">
-                    @if ($myinfo?->github)
-                        <a href="{{ $myinfo->github }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph-fill ph-github-logo"></i></a>
-                    @endif
-                    @if ($myinfo?->linkedin)
-                        <a href="{{ $myinfo->linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo"></i></a>
-                    @endif
-                    @if ($myinfo?->twitter)
-                        <a href="{{ $myinfo->twitter }}" target="_blank" rel="noopener" aria-label="Twitter"><i class="ph-fill ph-twitter-logo"></i></a>
-                    @endif
+                    @php
+                        $socialLinks = \App\Models\SocialLink::where('is_active', true)->get();
+                    @endphp
+                    @foreach($socialLinks as $link)
+                        <a href="{{ $link->url }}" target="_blank" rel="noopener" aria-label="{{ $link->label }}"><i class="{{ $link->icon }}"></i></a>
+                    @endforeach
                 </div>
             </div>
 

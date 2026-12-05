@@ -5,15 +5,12 @@
                 <div class="footer-brand">K.M.<span>ALAMIN</span></div>
                 <p>PHP & Laravel developer building practical web applications and robust backend systems.</p>
                 <div class="footer-socials">
-                    @if ($myinfo?->github)
-                        <a href="{{ $myinfo?->github }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph-fill ph-github-logo"></i></a>
-                    @endif
-                    @if ($myinfo?->linkedin)
-                        <a href="{{ $myinfo?->linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo"></i></a>
-                    @endif
-                    @if ($myinfo?->twitter)
-                        <a href="{{ $myinfo?->twitter }}" target="_blank" rel="noopener" aria-label="Twitter"><i class="ph-fill ph-twitter-logo"></i></a>
-                    @endif
+                    @php
+                        $socialLinks = \App\Models\SocialLink::where('is_active', true)->get();
+                    @endphp
+                    @foreach($socialLinks as $link)
+                        <a href="{{ $link->url }}" target="_blank" rel="noopener" aria-label="{{ $link->label }}"><i class="{{ $link->icon }}"></i></a>
+                    @endforeach
                     @if ($myinfo?->email)
                         <a href="mailto:{{ $myinfo?->email }}" aria-label="Email"><i class="ph-fill ph-envelope"></i></a>
                     @endif
@@ -25,6 +22,8 @@
                     <li><a href="/">Home</a></li>
                     <li><a href="{{ url('/#about') }}">About</a></li>
                     <li><a href="/projects">Work</a></li>
+                    <li><a href="/services">Services</a></li>
+                    <li><a href="/article">Blog</a></li>
                     <li><a href="/contact">Contact</a></li>
                 </ul>
             </div>
@@ -36,6 +35,21 @@
                     <li><a href="/projects">API Design</a></li>
                     <li><a href="/projects">Admin Systems</a></li>
                 </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Newsletter</h5>
+                <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem;">Get notified about new articles and projects.</p>
+                <form action="{{ url('/subscribe') }}" method="POST" class="newsletter-form">
+                    @csrf
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="email" name="email" placeholder="Email address" required
+                               style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 0.5rem; color: #fff; font-size: 0.85rem; flex: 1; outline: none;">
+                        <button type="submit" aria-label="Subscribe"
+                                style="background: var(--accent); border: none; border-radius: 4px; padding: 0.5rem; color: #000; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                            <i class="ph ph-paper-plane-right"></i>
+                        </button>
+                    </div>
+                </form>
             </div>
             <div class="footer-col">
                 <h5>Contact</h5>

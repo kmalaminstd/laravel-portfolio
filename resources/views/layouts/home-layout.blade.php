@@ -3,10 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K.M. AL-AMIN | PHP & Laravel Developer</title>
+    <title>
+        @yield('meta-title')
+        K.M. AL-AMIN | PHP & Laravel Developer
+    </title>
     <link rel="icon" type="image/x-icon" href="{{ asset('/assets/images/AL-AMIN.png') }}">
-    <meta name="description" content="Portfolio of K.M. AL-AMIN, a professional Web Developer focused on PHP and Laravel development.">
-    
+    @php
+        $seoSettings = \App\Models\SeoSettings::with('media')->first();
+    @endphp
+    <meta name="description" content="@yield('meta-description', $seoSettings?->meta_description ?? 'Portfolio of K.M. AL-AMIN, a professional Web Developer focused on PHP and Laravel development.')">
+    <meta name="keywords" content="@yield('meta-keywords', $seoSettings?->meta_keyword ?? '')">
+    @if($seoSettings?->media?->src)
+        <meta property="og:image" content="{{ asset('/storage/' . $seoSettings->media->src) }}">
+    @endif
+    <meta property="og:title" content="@yield('meta-title', 'K.M. AL-AMIN | PHP & Laravel Developer')">
+    <meta property="og:description" content="@yield('meta-description', $seoSettings?->meta_description ?? 'Portfolio of K.M. AL-AMIN, a professional Web Developer focused on PHP and Laravel development.')">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('meta-title', 'K.M. AL-AMIN | PHP & Laravel Developer')">
+    <meta name="twitter:description" content="@yield('meta-description', $seoSettings?->meta_description ?? 'Portfolio of K.M. AL-AMIN, a professional Web Developer focused on PHP and Laravel development.')">
+
+    <!-- CSRF Token for AJAX requests -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 

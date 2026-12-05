@@ -10,12 +10,23 @@ class EducationController extends Controller
 {
     public function index()
     {
-        $educations = Education::ordered()->get();
+        $educations = Education::ordered()->paginate(10);
 
         return view('admin.educations.index', [
             'educations' => $educations,
             'pageTitle' => 'Education',
             'breadcrumbs' => [['label' => 'Education']],
+        ]);
+    }
+
+    public function create()
+    {
+        return view('admin.educations.create', [
+            'pageTitle' => 'Add Education',
+            'breadcrumbs' => [
+                ['label' => 'Education', 'url' => url('/admin/education')],
+                ['label' => 'Create'],
+            ],
         ]);
     }
 

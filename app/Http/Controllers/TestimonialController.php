@@ -10,12 +10,23 @@ class TestimonialController extends Controller
 {
     public function index()
     {
-        $testimonials = Testimonial::ordered()->get();
+        $testimonials = Testimonial::ordered()->paginate(10);
 
         return view('admin.testimonials.index', [
             'testimonials' => $testimonials,
             'pageTitle' => 'Testimonials',
             'breadcrumbs' => [['label' => 'Testimonials']],
+        ]);
+    }
+
+    public function create()
+    {
+        return view('admin.testimonials.create', [
+            'pageTitle' => 'Add Testimonial',
+            'breadcrumbs' => [
+                ['label' => 'Testimonials', 'url' => url('/admin/testimonial')],
+                ['label' => 'Create'],
+            ],
         ]);
     }
 

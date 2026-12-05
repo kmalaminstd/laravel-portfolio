@@ -10,12 +10,23 @@ class ServiceController extends Controller
 {
     public function index()
     {
-        $services = Service::ordered()->get();
+        $services = Service::ordered()->paginate(10);
 
         return view('admin.services.index', [
             'services' => $services,
             'pageTitle' => 'Services',
             'breadcrumbs' => [['label' => 'Services']],
+        ]);
+    }
+
+    public function create()
+    {
+        return view('admin.services.create', [
+            'pageTitle' => 'Add Service',
+            'breadcrumbs' => [
+                ['label' => 'Services', 'url' => url('/admin/service')],
+                ['label' => 'Create'],
+            ],
         ]);
     }
 

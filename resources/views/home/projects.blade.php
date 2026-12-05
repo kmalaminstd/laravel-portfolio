@@ -1,5 +1,9 @@
 @extends('layouts/home-layout')
 
+@section('meta-title', 'Projects')
+@section('meta-description', 'Web applications, APIs, and digital solutions built to solve real problems.')
+@section('meta-keywords', 'projects, portfolio, laravel projects, php projects, web applications, case studies')
+
 @section('content')
 
 <x-home.page-header
