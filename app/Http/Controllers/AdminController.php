@@ -59,7 +59,7 @@ class AdminController extends Controller
             ->with(['category', 'projectMedia.media', 'techStacks', 'challenge', 'feature', 'process'])
             ->latest();
 
-        if ($search = trim((string) $request->get('q', ''))) {
+        if ($search = trim((string) $request->('q', ''))) {
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
                     ->orWhere('client', 'like', "%{$search}%")
