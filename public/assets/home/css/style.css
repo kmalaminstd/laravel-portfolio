@@ -540,7 +540,7 @@ p:last-child { margin-bottom: 0; }
 .hero-visual {
     position: absolute;
     right: 5%;
-    top: 50%;
+    /* top: 50%; */
     transform: translateY(-42%);
     width: min(380px, 32vw);
     aspect-ratio: 3/4;
