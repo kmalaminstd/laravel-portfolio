@@ -32,7 +32,7 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/home/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/home/css/style.css') }}?v={{ filemtime(public_path('assets/home/css/style.css')) }}">
 
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -76,7 +76,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/js/all.js" integrity="sha512-YbiNgTNv2GVfwJwqGr9Xv9xWzPIEwaDOv3f2S6HFbRVeo/xuM87nKqkmBPctPP3sbvxv3EpNIRss+3gjEJbVrA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Custom JS -->
-    <script src="{{ asset('assets/home/js/main.js') }}"></script>
+    <script src="{{ asset('assets/home/js/main.js') }}?v={{ filemtime(public_path('assets/home/js/main.js')) }}"></script>
     <script src="{{ asset('assets/home/js/animation.js') }}"></script>
 
     @stack('js')
